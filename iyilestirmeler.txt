@@ -1,0 +1,32 @@
+1. Kısa Vadeli İyileştirmeler (Mevcut Uygulama Üzerinde)
+Sürücü İçin Tek Tıkla Google Maps Linki: Her aracın tablosunun altına tüm durakları sırasıyla içeren otomatik bir Google Maps çoklu durak bağlantısı ekleyerek sürücünün telefondan anında navigasyonu başlatmasını sağlamak.
+
+Görev Fişi Dışa Aktarımı (Excel / PDF / JSON): Oluşturulan günlük rotaları sürücüye verilecek PDF/Excel listesi olarak indirmek veya ilerideki takip sistemine beslemek üzere JSON çıktısı üretmek.
+
+Saat Bazlı Trafik Çarpanı: OSRM canlı trafik bilmediği için sabah (08:00–10:00) ve akşam (17:00–19:30) yoğunluk saatlerindeki sürüş sürelerine otomatik katsayı (örneğin 1.35x) uygulamak.
+
+Gerçekçi Saha Kısıtları:
+
+Yük miktarına göre değişen müşteri indirme süresi (sabit 5 dk yerine).
+
+Sürücü bazlı vardiya başlangıç/bitiş saatleri ve zorunlu öğle molası.
+
+Çift boyutlu kapasite kontrolü (Ağırlık kg + Hacim/Desi).
+
+Araç-sipariş eşleştirme kuralları (örneğin dar sokaklara sadece küçük araç, soğuk zincire sadece frigofirik araç).
+
+2. Orta Vadeli İyileştirmeler (Kalıcılık ve Ölçekleme)
+Veritabanı Entegrasyonu (PostgreSQL + PostGIS): Şu an sayfa yenilendiğinde veriler session_state içinde sıfırlanıyor. Siparişleri, sabit müşterileri, filo bilgilerini ve geçmiş rota kayıtlarını veritabanında kalıcı tutmak.
+
+Kendi Yerel OSRM Sunucun (Docker): Ücretsiz test sunucusunun hız sınırına ve kesintilerine takılmamak için Geofabrik Türkiye haritasıyla (turkey-latest.osm.pbf) kendi Docker OSRM sunucunu ayağa kaldırmak.
+
+Motoru Arayüzden Ayırma (FastAPI + Celery/Redis): Sipariş sayısı yüzlere çıktığında optimizasyon birkaç saniyeden uzun sürebilir. Rotalama motorunu bir REST API servisine çevirip uzun hesaplamaları arka plan kuyruğunda (asenkron) çalıştırmak.
+
+Bölgesel Ön Kümeleme (Clustering): Binlerce siparişlik senaryolarda OR-Tools'u yavaşlatmamak için siparişleri önce K-Means/DBSCAN ile coğrafi bölgelere ayırıp her bölgeyi paralel çözmek.
+
+3. Uzun Vadeli İyileştirmeler (Saha ve Canlı Takip Kolu)
+Sürücü Ekranı ve Canlı Konum (WebSockets + Redis Geo): Sürücülerin teslimat durumunu ("Yolda", "Teslim Edildi", "Ulaşılamadı") işaretleyip anlık GPS konumu göndereceği mobil uygulama (veya PWA) ile haritada canlı araç takibi.
+
+Müşteri Bildirimleri ve Geofencing: Araç müşteriye belirli bir mesafeye/dakikaya yaklaştığında otomatik SMS/WhatsApp bildirimi ve canlı takip linki gönderimi.
+
+Dinamik Yeniden Rotalama (Re-optimization): Gün içinde araç arızası, sipariş iptali veya acil yeni sipariş geldiğinde sadece kalan durakları sahadaki araçların güncel konumuna göre yeniden hesaplamak.

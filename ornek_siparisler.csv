@@ -1,0 +1,6 @@
+﻿Müşteri,Adres,Enlem,Boylam,Yük,Teslim Tarihi,Başlangıç Saati,Bitiş Saati
+Müşteri 1 (Üsküdar),"Üsküdar Meydan, İstanbul",41.02,29.01,10,2026-12-18,08:30,10:00
+Müşteri 2 (Ataşehir),"Ataşehir Bulvarı, İstanbul",40.98,29.08,15,2026-12-18,09:00,11:00
+Müşteri 3 (Ümraniye),"Ümraniye Çarşı, İstanbul",41.025,29.09,20,2026-12-18,09:30,12:00
+Müşteri 4 (Maltepe),"Maltepe Sahil, İstanbul",40.93,29.13,12,2026-12-19,09:00,11:30
+Müşteri 5 (Pendik),"Pendik Marina, İstanbul",40.88,29.21,18,2026-12-19,10:00,13:00
